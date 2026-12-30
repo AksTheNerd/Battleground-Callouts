@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: BGC - Battleground Callouts
+## Notes: Battleground timers and incoming callouts. Type /bgc for commands.
+## Author: AksTheNerd
+## Version: 1.0.0
+## X-License: MIT
+## IconTexture: 132486
+## SavedVariables: BGCDB
+
+Config.lua
+Bars.lua
+Timers.lua
+Queue.lua
+Callouts.lua
+Report.lua
+Core.lua
+Minimap.lua
