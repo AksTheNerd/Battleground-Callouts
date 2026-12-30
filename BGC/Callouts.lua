@@ -118,16 +118,18 @@ close:SetText("X")
 close:RegisterForClicks("AnyUp")
 close:SetAttribute("_onclick", [[ self:GetParent():Hide() ]])
 
+-- text: sent by a left click. pick: sent by a right click, once a location is chosen.
 -- "*" makes the attributes apply no matter which modifier keys are held
-local function CreateCallout(name, label, text)
+local function CreateCallout(name, label, text, pick)
+	pick = pick or text
 	local button = CreateFrame("Button", name, window, "SecureActionButtonTemplate")
 	button:RegisterForClicks("AnyUp", "AnyDown")
 	button:SetAttribute("*type1", "macro")
-	if text:find("%%s") then
+	if pick:find("%%s") then
 		button:SetAttribute("*type2", "attribute")
 		button:SetAttribute("*attribute-frame2", picker)
 		button:SetAttribute("*attribute-name2", "callout")
-		button:SetAttribute("*attribute-value2", (text:gsub("%%s", "\001")))
+		button:SetAttribute("*attribute-value2", (pick:gsub("%%s", "\001")))
 	end
 	StyleButton(button, label)
 	button.text = text
@@ -164,7 +166,7 @@ local function CreateLayout(sections)
 		local width = (INNER - (columns - 1) * GAP) / columns
 		for i, message in ipairs(section.buttons) do
 			messageCount = messageCount + 1
-			local button = CreateCallout("BGCMessage" .. messageCount, message.label, message.text)
+			local button = CreateCallout("BGCMessage" .. messageCount, message.label, message.text, message.pick)
 			button:SetSize(width, C.buttonHeight)
 			button:SetPoint("TOPLEFT",
 				PAD + (i - 1) % columns * (width + GAP),

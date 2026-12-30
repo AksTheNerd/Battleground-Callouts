@@ -9,10 +9,11 @@ The window opens by itself when you enter a battleground.
 - **1 to 5, 5+**: "3 Incoming to Stables"
 - **Send More**: "Send more to Stables"
 - **Safe**: "Stables is Safe"
+- **On my way**: "On my way", or "On my way to Stables" when you right click and pick a location
 
-Left click calls your current location. Right click lets you pick another location in the battleground, and works in combat.
+Left click calls your current location (On my way sends no location). Right click lets you pick another location in the battleground, and works in combat.
 
-In Warsong Gulch, Send More and Safe are replaced by **EFC** and **Assist FC** buttons for Ramp, Tunnel and Roof.
+In Warsong Gulch, Send More, Safe and On my way are replaced by **EFC** and **Assist FC** buttons for Ramp, Tunnel and Roof.
 
 Your location is shown at the top of the window. The game doesn't let addons change chat buttons in combat, so if you move during a fight it turns red: left click would still call the old location. Right click and pick the right one instead.
 

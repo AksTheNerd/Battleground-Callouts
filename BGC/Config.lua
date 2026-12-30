@@ -8,12 +8,14 @@ ns.Config = {
 
 	-- Buttons below the numbers. %s = the location. Leave %s out for a message
 	-- without a location. Add a line to get another button.
+	-- pick = what a right click sends instead, if it differs from text.
 	sections = {
 		{
-			title = "Status Callouts", columns = 2,
+			title = "Status Callouts", columns = 3,
 			buttons = {
 				{ label = "Send More", text = "Send more to %s" },
 				{ label = "Safe",      text = "%s is Safe" },
+				{ label = "On my way", text = "On my way", pick = "On my way to %s" },
 			},
 		},
 	},
@@ -26,7 +28,7 @@ ns.Config = {
 		win     = "%s wins in %s",         -- faction, time
 	},
 
-	windowWidth  = 220,
+	windowWidth  = 240,
 	buttonHeight = 24,
 	barHeight    = 20,
 
